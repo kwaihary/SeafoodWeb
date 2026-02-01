@@ -1,33 +1,37 @@
+// 1. Khai báo thư viện
 const express = require('express');
-const dotenv = require('dotenv');
 const cors = require('cors');
+const dotenv = require('dotenv');
 
-// Load biến môi trường
+// 2. Load biến môi trường
 dotenv.config();
 
-// Tạo ứng dụng express
+// 3. Khởi tạo ứng dụng express
 const app = express();
 
-// Chọn port chạy
+// 4. PORT
 const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors()); // Cho FE gọi API
-app.use(express.json()); // Cho Sever đọc được dữ liệu JSON từ Client gửi lên
+// 5. Middleware
+app.use(cors());
+app.use(express.json());
 
 app.get('/', (req, res) => {
     res.status(200).json({
-        status: 'Welcome to Seafood Website',
-        message: '🚀 Server is working nicely!',
-        docs: ''
+        status: 'OK',
+        messsage: 'Welcome to Seafood Website',
+        docs: '',
     });
-    // res.send('Server hải sản đã hoạt động tốt! 🚀');
 });
 
 app.get('/health', (req, res) => {
-    res.send('Server hải sản đang hoạt động tốt! 🚀');
+    res.status(200).json({
+        status: 'OK',
+        message: '🚀 Server is working nicely!',
+    })
+    // res.send('Server hải sản đã hoạt động tốt! 🚀');
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-})
+    console.log(`Server is running on ${PORT}`);
+});
